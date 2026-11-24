@@ -9,7 +9,8 @@ describe("App", () => {
     expect(screen.getByAltText("LP")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: /Un archivo vivo para mirar nuestra memoria audiovisual\./i,
+        level: 1,
+        name: "Redescubrir la memoria",
       }),
     ).toBeInTheDocument();
   });

@@ -53,15 +53,15 @@ describe("MainPage Integration", () => {
 
     // Click on a record card (using actual record)
     const card = screen.getByRole("button", {
-      name: /Ver ficha de Ejercicios de luz/i,
+      name: /Ver ficha de Trasluz del Alma/i,
     });
     await user.click(card);
 
     // Detail section should be active
     const detailSection = document.getElementById("detail");
     expect(detailSection).toHaveClass("active");
-    // Check for the code in the detail-art section which shows "LPAT / LPAT-0002"
-    expect(screen.getByText(/LPAT \/ LPAT-0002/)).toBeInTheDocument();
+    // Check for the code in the detail-art section
+    expect(screen.getByText(/LPAT \/ UMS_0007/)).toBeInTheDocument();
 
     // Click back to catalog
     const backBtn = screen.getByRole("button", {
@@ -89,7 +89,7 @@ describe("MainPage Integration", () => {
     expect(aboutSection).toHaveClass("active");
   });
 
-  it("keeps projects hidden while the feature is disabled", () => {
+  it("keeps the Projects section hidden while the landing shows its content", () => {
     render(<MainPage />);
 
     const desktopNav = screen.getByRole("navigation", {
@@ -108,8 +108,11 @@ describe("MainPage Integration", () => {
     expect(document.getElementById("projects")).not.toBeInTheDocument();
     expect(document.getElementById("project")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Proyectos en desarrollo" }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Redescubrir la memoria",
+      }),
+    ).toBeInTheDocument();
   });
 
   it.each(["projects", "project"] as const)(
@@ -123,8 +126,7 @@ describe("MainPage Integration", () => {
             state: {
               page,
               selectedId: null,
-              projectSlug:
-                page === "project" ? "redescubrir-la-memoria" : null,
+              projectSlug: page === "project" ? "redescubrir-la-memoria" : null,
             },
           }),
         );
@@ -181,12 +183,12 @@ describe("MainPage Integration", () => {
       const projectSection = document.getElementById("project");
       expect(projectSection).toHaveClass("active");
       expect(
-        screen.getByText(
+        within(projectSection!).getByText(
           /Redescubrir la memoria es un proyecto del Laboratorio de Patrimonio Audiovisual y Tecnológico/,
         ),
       ).toBeInTheDocument();
       expect(
-        screen.getByAltText(
+        within(projectSection!).getByAltText(
           "Ministerio de las Culturas, las Artes y los Saberes",
         ),
       ).toBeInTheDocument();

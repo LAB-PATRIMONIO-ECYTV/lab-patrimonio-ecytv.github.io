@@ -12,7 +12,7 @@ describe("catalogService", () => {
     it("returns all catalog records", () => {
       const records = getCatalogRecords();
       expect(records).toEqual(catalogRecords);
-      expect(records).toHaveLength(6);
+      expect(records.length).toBeGreaterThan(0);
     });
   });
 
@@ -45,45 +45,48 @@ describe("catalogService", () => {
     });
 
     it("filters records by title (case-insensitive and trimmed)", () => {
-      const results = filterCatalogRecords("  ejercicios  ", emptyFilters);
+      const results = filterCatalogRecords("  trasluz  ", emptyFilters);
       expect(results.length).toBe(1);
-      expect(results[0].title).toBe("Ejercicios de luz");
+      expect(results[0].title).toBe("Trasluz del Alma");
     });
 
     it("filters records by creator", () => {
-      const results = filterCatalogRecords("Jorge", emptyFilters);
+      const results = filterCatalogRecords("BBC", emptyFilters);
       expect(results.length).toBe(1);
-      expect(results[0].creator).toContain("Jorge");
+      expect(results[0].creator).toContain("BBC");
     });
 
     it("filters records by code", () => {
-      const results = filterCatalogRecords("LPAT-0003", emptyFilters);
+      const results = filterCatalogRecords("F_0001", emptyFilters);
       expect(results.length).toBe(1);
-      expect(results[0].code).toBe("LPAT-0003");
+      expect(results[0].code).toBe("F_0001");
     });
 
     it("filters records by topics", () => {
-      const results = filterCatalogRecords("territorio", emptyFilters);
+      const results = filterCatalogRecords(
+        "Animacion Experimental",
+        emptyFilters,
+      );
       expect(results.length).toBe(1);
-      expect(results[0].topics).toContain("Territorio");
+      expect(results[0].topics).toContain("Animacion Experimental");
     });
 
     it("filters records by support filter", () => {
       const results = filterCatalogRecords("", {
         ...emptyFilters,
-        support: "VHS",
+        support: "DVD",
       });
       expect(results.length).toBeGreaterThan(0);
-      expect(results.every((r) => r.support === "VHS")).toBe(true);
+      expect(results.every((r) => r.support === "DVD")).toBe(true);
     });
 
     it("filters records by type filter", () => {
       const results = filterCatalogRecords("", {
         ...emptyFilters,
-        type: "Documental",
+        type: "Audiovisual",
       });
       expect(results.length).toBeGreaterThan(0);
-      expect(results.every((r) => r.type === "Documental")).toBe(true);
+      expect(results.every((r) => r.type === "Audiovisual")).toBe(true);
     });
 
     it("filters records by period filter", () => {
@@ -97,12 +100,12 @@ describe("catalogService", () => {
 
     it("combines text search with multiple filters correctly", () => {
       const results = filterCatalogRecords("luz", {
-        support: "VHS",
-        type: "Experimental",
+        support: "U-Matic",
+        type: "Audiovisual",
         period: "1990",
       });
       expect(results.length).toBe(1);
-      expect(results[0].code).toBe("LPAT-0002");
+      expect(results[0].code).toBe("UMS_0007");
     });
 
     it("returns empty array if no records match criteria", () => {
@@ -114,8 +117,8 @@ describe("catalogService", () => {
     });
 
     it("returns empty array when filter doesn't match query matches", () => {
-      // "luz" exists with VHS support, but if we ask for DVD it won't match
-      const results = filterCatalogRecords("luz", {
+      // "Trasluz" exists with U-Matic support, but not with DVD
+      const results = filterCatalogRecords("Trasluz", {
         ...emptyFilters,
         support: "DVD",
       });

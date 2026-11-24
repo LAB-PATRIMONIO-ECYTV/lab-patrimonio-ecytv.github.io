@@ -7,11 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-23
+
 ### Added
 
+- Institutional SEO metadata in `index.html`, including OpenGraph tags, with per-page title and description updates in `main.tsx`.
 - `VITE_ENABLE_PROJECTS` feature flag to enable the implemented Projects section on demand. The section is hidden by default and can be turned on without removing or rewriting code.
+- `.env.example` documenting the new environment variable, plus tests for the flag parsing.
+- Catalog dataset expanded from six sample records to 610 records migrated from the source spreadsheet.
 
-## [0.0.2] - 2026-12-19
+### Changed
+
+- Landing page now presents the "Redescubrir la memoria" project, using the content already defined in `src/features/projects/projects.ts`.
+- About section redesigned as a presentation of the audiovisual archive.
+- Projects navigation, listing and detail pages stay hidden while the feature flag is off; `projects` / `project` history states are sanitized back to home.
+- Catalog tests updated to exercise the migrated 610-record dataset.
+- Dependencies updated, including a `jsdom` downgrade for compatibility with the installed Node version.
+
+### Fixed
+
+- Test runner startup on Node 22.14 by pinning `jsdom` to a version whose `undici` dependency does not require `zlib.createZstdDecompress`.
+
+## [0.0.2] - 2026-11-15
 
 ### Added
 

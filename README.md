@@ -62,15 +62,11 @@ Algunas secciones están implementadas pero no se incluyen en la versión actual
 El estado de cada flag se define en `src/config/features.ts` y se puede
 sobrescribir con variables de entorno de Vite.
 
-| Variable               | Sección    | Valor por defecto | Valores que la activan |
-| ---------------------- | ---------- | ----------------- | ---------------------- |
-| `VITE_ENABLE_PROJECTS` | Proyectos  | desactivada       | `true` o `1`           |
+| Variable               | Sección   | Valor por defecto | Valores que la activan |
+| ---------------------- | --------- | ----------------- | ---------------------- |
+| `VITE_ENABLE_PROJECTS` | Proyectos | desactivada       | `true` o `1`           |
 
-Cuando la sección "Proyectos" está desactivada (valor por defecto) no aparece
-en la navegación, no se muestra el bloque de proyectos en el inicio y las rutas
-`projects` / `project` se ignoran, incluyendo estados restaurados desde el
-historial del navegador. El código, los datos y los estilos se conservan
-íntegramente para poder reactivar la sección más adelante.
+Cuando la sección "Proyectos" está desactivada (valor por defecto) no aparece en la navegación ni en las páginas de listado y detalle, y las rutas `projects` / `project` se ignoran, incluyendo estados restaurados desde el historial del navegador. El contenido del proyecto "Redescubrir la memoria" se muestra en la página de inicio con independencia de este flag. El código, los datos y los estilos de la sección se conservan íntegramente para reactivarla más adelante.
 
 Para activarla en local:
 
@@ -80,8 +76,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-En despliegue, define `VITE_ENABLE_PROJECTS=true` en el entorno de compilación.
-La variable se lee al construir el bundle, por lo que es necesario recompilar
+En despliegue, define `VITE_ENABLE_PROJECTS=true` en el entorno de compilación. La variable se lee al construir el bundle, por lo que es necesario recompilar
 después de cambiarla.
 
 ## Arquitectura del proyecto
@@ -152,14 +147,9 @@ src/
 └── main.tsx                            # Punto de entrada de React
 ```
 
-Los componentes compartidos viven en `src/shared/` (`layout` para la estructura
-de la aplicación y `ui` para primitivas reutilizables). Los componentes
-específicos de cada sección viven en `src/features/`.
+Los componentes compartidos viven en `src/shared/` (`layout` para la estructura de la aplicación y `ui` para primitivas reutilizables). Los componentes específicos de cada sección viven en `src/features/`.
 
-`MainPage` conserva el estado de navegación y del registro seleccionado. Las
-secciones se montan una sola vez y se muestran u ocultan mediante la clase
-`active`, de modo que los filtros del catálogo se mantienen al cambiar de
-página.
+`MainPage` conserva el estado de navegación y del registro seleccionado. Las secciones se montan una sola vez y se muestran u ocultan mediante la clase `active`, de modo que los filtros del catálogo se mantienen al cambiar de página.
 
 ## Datos del catálogo
 
@@ -294,7 +284,9 @@ procedencia de la descripción.
 
 La sección "Proyectos" presenta las iniciativas del laboratorio y enlaza con una
 página de detalle propia para cada una. Está implementada pero desactivada por
-defecto; consulta [Feature flags](#feature-flags) para habilitarla. Los datos
+defecto; consulta [Feature flags](#feature-flags) para habilitarla. El contenido
+de "Redescubrir la memoria" es, además, la página de inicio: `HomeSection` lo
+lee desde el mismo arreglo de proyectos, sin duplicar los textos. Los datos
 viven en:
 
 ```text

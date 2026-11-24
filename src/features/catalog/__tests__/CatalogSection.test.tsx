@@ -2,6 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
 import CatalogSection from "../CatalogSection";
+import { getCatalogRecords } from "../catalogService";
+
+const totalCount = String(getCatalogRecords().length).padStart(2, "0");
 
 describe("CatalogSection", () => {
   it("renders catalog head, search input, initial record count, and view toggle button", () => {
@@ -13,7 +16,7 @@ describe("CatalogSection", () => {
     expect(
       screen.getByPlaceholderText("Buscar por título, autor, tema o código…"),
     ).toBeInTheDocument();
-    expect(screen.getByText("06 REGISTROS")).toBeInTheDocument();
+    expect(screen.getByText(`${totalCount} REGISTROS`)).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Cambiar a vista de tabla" }),
     ).toBeInTheDocument();
@@ -26,11 +29,13 @@ describe("CatalogSection", () => {
     const searchInput = screen.getByPlaceholderText(
       "Buscar por título, autor, tema o código…",
     );
-    await user.type(searchInput, "Ejercicios");
+    await user.type(searchInput, "Trasluz");
 
     expect(screen.getByText("01 REGISTROS")).toBeInTheDocument();
-    expect(screen.getByText("Ejercicios de luz")).toBeInTheDocument();
-    expect(screen.queryByText("Voces del territorio")).not.toBeInTheDocument();
+    expect(screen.getByText("Trasluz del Alma")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Retrato en la oscuridad"),
+    ).not.toBeInTheDocument();
   });
 
   it("shows empty state message when no results match", async () => {
@@ -53,15 +58,15 @@ describe("CatalogSection", () => {
     render(<CatalogSection active={true} onOpenDetail={() => {}} />);
 
     const supportSelect = screen.getByLabelText("Soporte");
-    await user.selectOptions(supportSelect, "VHS");
+    await user.selectOptions(supportSelect, "U-Matic");
 
-    expect(screen.getByText("01 REGISTROS")).toBeInTheDocument();
-    expect(screen.getByText("Ejercicios de luz")).toBeInTheDocument();
+    expect(screen.getByText("45 REGISTROS")).toBeInTheDocument();
+    expect(screen.getByText("Trasluz del Alma")).toBeInTheDocument();
 
     const clearBtn = screen.getByRole("button", { name: "Limpiar filtros" });
     await user.click(clearBtn);
 
-    expect(screen.getByText("06 REGISTROS")).toBeInTheDocument();
+    expect(screen.getByText(`${totalCount} REGISTROS`)).toBeInTheDocument();
   });
 
   it("calls onOpenDetail when clicking a record card", async () => {
@@ -70,11 +75,11 @@ describe("CatalogSection", () => {
     render(<CatalogSection active={true} onOpenDetail={handleOpenDetail} />);
 
     const card = screen.getByRole("button", {
-      name: /Ver ficha de Ejercicios de luz/i,
+      name: /Ver ficha de Trasluz del Alma/i,
     });
     await user.click(card);
 
-    expect(handleOpenDetail).toHaveBeenCalledWith(2);
+    expect(handleOpenDetail).toHaveBeenCalledWith(91);
   });
 
   it("switches to table layout when toggle button is clicked and returns to card layout", async () => {
@@ -102,10 +107,10 @@ describe("CatalogSection", () => {
 
     // Test opening detail from table action button
     const openTableBtn = screen.getByRole("button", {
-      name: "Ver ficha de Ejercicios de luz",
+      name: "Ver ficha de Trasluz del Alma",
     });
     await user.click(openTableBtn);
-    expect(handleOpenDetail).toHaveBeenCalledWith(2);
+    expect(handleOpenDetail).toHaveBeenCalledWith(91);
 
     // Toggle back to card layout
     const toggleBackBtn = screen.getByRole("button", {
@@ -116,7 +121,7 @@ describe("CatalogSection", () => {
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: /Ver ficha de Ejercicios de luz/i,
+        name: /Ver ficha de Trasluz del Alma/i,
       }),
     ).toBeInTheDocument();
   });

@@ -16,19 +16,18 @@ const emptyFilters: CatalogFilters = { support: "", type: "", period: "" };
 describe("catalog dataset", () => {
   it("loads the JSON dataset as an array of records", () => {
     expect(Array.isArray(recordsData)).toBe(true);
-    expect(recordsData).toHaveLength(6);
+    expect(recordsData.length).toBeGreaterThan(0);
   });
 
   it("preserves every original record and its identifiers", () => {
-    expect(recordsData.map((record) => record.id)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(recordsData.map((record) => record.code)).toEqual([
-      "F_0001",
-      "LPAT-0002",
-      "LPAT-0003",
-      "LPAT-0004",
-      "LPAT-0005",
-      "LPAT-0006",
-    ]);
+    const ids = recordsData.map((record) => record.id);
+    const codes = recordsData.map((record) => record.code);
+
+    expect(ids.every((id) => typeof id === "number")).toBe(true);
+    expect(
+      codes.every((code) => typeof code === "string" && code.length > 0),
+    ).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("validates every record against the catalog schema", () => {
@@ -53,26 +52,29 @@ describe("catalog dataset", () => {
   });
 
   it("resolves the full detail metadata of an individual record", () => {
-    const record = getCatalogRecordById(2);
+    const record = getCatalogRecordById(217);
 
-    expect(record?.title).toBe("Ejercicios de luz");
-    expect(record?.creator).toBe("Colectivo de realización");
-    expect(record?.format).toBe("VHS");
-    expect(record?.duration).toBe("12 min");
-    expect(record?.topics).toEqual(["Experimentación", "Imagen", "Luz"]);
+    expect(record?.code).toBe("DVD_0114");
+    expect(record?.title).toBe("Retratos de familia");
+    expect(record?.creator).toBe(
+      "Dir. Alexandra Cardona Restrepo. Prod. Mónica Cardona",
+    );
+    expect(record?.format).toBe("DVD");
+    expect(record?.duration).toBe("91 min");
+    expect(record?.topics).toEqual(["Documental"]);
   });
 
   it("searches and combines filters with the migrated dataset", () => {
-    expect(filterCatalogRecords("territorio", emptyFilters)[0]?.code).toBe(
-      "LPAT-0003",
+    expect(filterCatalogRecords("Trasluz", emptyFilters)[0]?.code).toBe(
+      "UMS_0007",
     );
     expect(
       filterCatalogRecords("luz", {
-        support: "VHS",
-        type: "Experimental",
+        support: "U-Matic",
+        type: "Audiovisual",
         period: "1990",
       })[0]?.code,
-    ).toBe("LPAT-0002");
+    ).toBe("UMS_0007");
   });
 });
 

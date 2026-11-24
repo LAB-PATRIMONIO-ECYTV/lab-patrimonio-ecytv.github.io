@@ -612,3 +612,97 @@
     font-size: 25px;
   }
 }
+
+/* Landing page: Redescubrir la memoria */
+.project-landing-subtitle {
+  max-width: 540px;
+  margin: 0 0 var(--space-7);
+  color: var(--green);
+  font: 500 var(--text-2xl) / 1.4 var(--serif);
+}
+
+.project-landing-intro,
+.project-landing-scope,
+.project-landing-affiliation {
+  padding-bottom: var(--space-19);
+}
+
+.project-landing-intro-copy {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 780px;
+}
+
+.project-landing-intro-copy p {
+  margin: 0;
+  color: #5e655f;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.project-landing-scope .work-lines-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-landing-scope .work-line {
+  min-height: 150px;
+}
+
+.project-landing-scope .work-line p {
+  margin: var(--space-5) 0 0;
+  font: 600 17px / 1.35 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.project-landing-affiliation .project-affiliation-list {
+  max-width: 640px;
+}
+
+.project-landing-affiliation + .project-ack {
+  margin-top: 0;
+}
+
+.about-band {
+  margin-top: var(--space-19);
+  padding-top: var(--space-15);
+  border-top: var(--border);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+}
+
+@media (max-width: 850px) {
+  .project-landing-scope .work-lines-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+@media (max-width: 600px) {
+  .project-landing-intro,
+  .project-landing-scope,
+  .project-landing-affiliation {
+    padding-bottom: 55px;
+  }
+
+  .project-landing-scope .work-lines-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-landing-scope .work-line {
+    min-height: 0;
+  }
+
+  .about-band {
+    margin-top: 55px;
+    padding-top: var(--space-11);
+  }
+}

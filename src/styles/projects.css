@@ -244,7 +244,7 @@
 }
 
 .project-ack {
-  margin-top: var(--space-17);
+  margin-bottom: var(--space-17);
   background: var(--surface-dark);
   color: #e9e7dd;
   padding: 42px;

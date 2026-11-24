@@ -133,11 +133,7 @@ const MainPage = () => {
 
   return (
     <MainLayout page={page} onNavigate={showPage}>
-      <HomeSection
-        active={page === "home"}
-        onNavigate={showPage}
-        onOpenProject={openProject}
-      />
+      <HomeSection active={page === "home"} onNavigate={showPage} />
       <CatalogSection active={page === "catalog"} onOpenDetail={openDetail} />
       <DetailSection
         active={page === "detail"}
