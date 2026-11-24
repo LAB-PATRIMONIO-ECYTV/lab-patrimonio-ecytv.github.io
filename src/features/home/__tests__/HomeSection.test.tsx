@@ -1,11 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import HomeSection from "../HomeSection";
 
 const noop = () => {};
 
 describe("HomeSection", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_ENABLE_PROJECTS", "false");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("renders hero titles, copy, stats, and features", () => {
     render(
       <HomeSection active={true} onNavigate={noop} onOpenProject={noop} />,
@@ -51,7 +59,19 @@ describe("HomeSection", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the featured project and opens its detail", async () => {
+  it("hides the featured projects while the feature is disabled", () => {
+    render(
+      <HomeSection active={true} onNavigate={noop} onOpenProject={noop} />,
+    );
+
+    expect(
+      screen.queryByRole("heading", { name: "Proyectos en desarrollo" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Redescubrir la memoria")).not.toBeInTheDocument();
+  });
+
+  it("renders the featured project and opens its detail when enabled", async () => {
+    vi.stubEnv("VITE_ENABLE_PROJECTS", "true");
     const user = userEvent.setup();
     const handleOpenProject = vi.fn();
 

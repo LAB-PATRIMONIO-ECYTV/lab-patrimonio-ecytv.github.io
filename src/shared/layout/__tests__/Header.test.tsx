@@ -1,9 +1,17 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import Header from "../Header";
 
 describe("Header", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_ENABLE_PROJECTS", "false");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("renders branding and laboratory name", () => {
     render(<Header page="home" onNavigate={() => {}} />);
 
@@ -115,13 +123,46 @@ describe("Header", () => {
       name: "Navegación móvil",
     });
     await user.click(
-      within(mobileNav).getByRole("button", { name: "Proyectos" }),
+      within(mobileNav).getByRole("button", { name: "El laboratorio" }),
     );
 
-    expect(handleNavigate).toHaveBeenCalledWith("projects");
+    expect(handleNavigate).toHaveBeenCalledWith("about");
     expect(
       screen.getByRole("button", { name: "Abrir menú de navegación" }),
     ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("hides the projects link while the feature is disabled", () => {
+    render(<Header page="home" onNavigate={() => {}} />);
+
+    const desktopNav = screen.getByRole("navigation", {
+      name: "Navegación principal",
+    });
+    const mobileNav = screen.getByRole("navigation", {
+      name: "Navegación móvil",
+    });
+
+    expect(
+      within(desktopNav).queryByRole("button", { name: "Proyectos" }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(mobileNav).queryByRole("button", { name: "Proyectos" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows the projects link when the feature is enabled", () => {
+    vi.stubEnv("VITE_ENABLE_PROJECTS", "true");
+    render(<Header page="project" onNavigate={() => {}} />);
+
+    const desktopNav = screen.getByRole("navigation", {
+      name: "Navegación principal",
+    });
+    const projectsBtn = within(desktopNav).getByRole("button", {
+      name: "Proyectos",
+    });
+
+    expect(projectsBtn).toHaveClass("active");
+    expect(projectsBtn).toHaveAttribute("aria-current", "page");
   });
 
   it("calls onNavigate with appropriate page ID on button clicks", async () => {

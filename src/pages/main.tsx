@@ -11,6 +11,7 @@ import {
   getCatalogRecords,
 } from "../features/catalog/catalogService";
 import { getProjectBySlug } from "../features/projects/projectService";
+import { isProjectsEnabled } from "../config/features";
 import type { PageId } from "../types/navigation";
 
 type AppState = {
@@ -61,12 +62,24 @@ const pageMetadata = {
   },
 } satisfies Record<PageId, { title: string; description: string }>;
 
+const isProjectPage = (page: PageId) =>
+  page === "projects" || page === "project";
+
+const sanitizeState = (state: AppState | null): AppState => {
+  if (!state) return initialState;
+  if (!isProjectsEnabled() && isProjectPage(state.page)) return initialState;
+  return state;
+};
+
 const MainPage = () => {
   const [appState, setAppState] = useState<AppState>(initialState);
   const { page, selectedId, projectSlug } = appState;
+  const projectsEnabled = isProjectsEnabled();
 
   const selected = getCatalogRecordById(selectedId) ?? getCatalogRecords()[0];
-  const selectedProject = getProjectBySlug(projectSlug);
+  const selectedProject = projectsEnabled
+    ? getProjectBySlug(projectSlug)
+    : undefined;
 
   useEffect(() => {
     const projectTitle = selectedProject
@@ -90,7 +103,7 @@ const MainPage = () => {
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
-      setAppState((event.state as AppState | null) ?? initialState);
+      setAppState(sanitizeState(event.state as AppState | null));
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -105,6 +118,7 @@ const MainPage = () => {
   };
 
   const showPage = (id: PageId) => {
+    if (!projectsEnabled && isProjectPage(id)) return;
     commit({ ...appState, page: id });
   };
 
@@ -113,6 +127,7 @@ const MainPage = () => {
   };
 
   const openProject = (slug: string) => {
+    if (!projectsEnabled) return;
     commit({ ...appState, page: "project", projectSlug: slug });
   };
 
@@ -129,15 +144,19 @@ const MainPage = () => {
         record={selected}
         onBack={() => showPage("catalog")}
       />
-      <ProjectsSection
-        active={page === "projects"}
-        onOpenProject={openProject}
-      />
-      <ProjectDetailSection
-        active={page === "project"}
-        project={selectedProject}
-        onBack={() => showPage("projects")}
-      />
+      {projectsEnabled && (
+        <>
+          <ProjectsSection
+            active={page === "projects"}
+            onOpenProject={openProject}
+          />
+          <ProjectDetailSection
+            active={page === "project"}
+            project={selectedProject}
+            onBack={() => showPage("projects")}
+          />
+        </>
+      )}
       <AboutSection active={page === "about"} onNavigate={showPage} />
     </MainLayout>
   );

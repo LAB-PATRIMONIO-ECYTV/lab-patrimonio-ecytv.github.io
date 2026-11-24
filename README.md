@@ -56,10 +56,40 @@ Para revisar la compilación antes de desplegarla:
 npm run preview
 ```
 
+## Feature flags
+
+Algunas secciones están implementadas pero no se incluyen en la versión actual.
+El estado de cada flag se define en `src/config/features.ts` y se puede
+sobrescribir con variables de entorno de Vite.
+
+| Variable               | Sección    | Valor por defecto | Valores que la activan |
+| ---------------------- | ---------- | ----------------- | ---------------------- |
+| `VITE_ENABLE_PROJECTS` | Proyectos  | desactivada       | `true` o `1`           |
+
+Cuando la sección "Proyectos" está desactivada (valor por defecto) no aparece
+en la navegación, no se muestra el bloque de proyectos en el inicio y las rutas
+`projects` / `project` se ignoran, incluyendo estados restaurados desde el
+historial del navegador. El código, los datos y los estilos se conservan
+íntegramente para poder reactivar la sección más adelante.
+
+Para activarla en local:
+
+```bash
+cp .env.example .env.local
+# editar .env.local y definir VITE_ENABLE_PROJECTS=true
+npm run dev
+```
+
+En despliegue, define `VITE_ENABLE_PROJECTS=true` en el entorno de compilación.
+La variable se lee al construir el bundle, por lo que es necesario recompilar
+después de cambiarla.
+
 ## Arquitectura del proyecto
 
 ```text
 src/
+├── config/
+│   └── features.ts                 # Feature flags de secciones opcionales
 ├── features/
 │   ├── about/
 │   │   ├── AboutSection.tsx            # Sección "El laboratorio"
@@ -263,7 +293,9 @@ procedencia de la descripción.
 ## Proyectos del laboratorio
 
 La sección "Proyectos" presenta las iniciativas del laboratorio y enlaza con una
-página de detalle propia para cada una. Los datos viven en:
+página de detalle propia para cada una. Está implementada pero desactivada por
+defecto; consulta [Feature flags](#feature-flags) para habilitarla. Los datos
+viven en:
 
 ```text
 src/features/projects/projects.ts
