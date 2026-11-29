@@ -9,17 +9,106 @@ type DetailSectionProps = {
   onBack: () => void;
 };
 
+const present = (value?: string | number): string => {
+  const text = value === undefined || value === null ? "" : String(value).trim();
+  return text || "—";
+};
+
+const presentList = (values?: string[]): string =>
+  values?.filter(Boolean).join(", ") || "—";
+
+const presentGroup = (values?: Record<string, string>): string =>
+  Object.values(values ?? {}).filter(Boolean).join(" / ") || "—";
+
 const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
   const rows: DataRow[] = [
-    { label: "Código", value: record.code },
-    { label: "Autor / realizador", value: record.creator },
-    { label: "Tipo de obra", value: record.type },
-    { label: "Año", value: record.year },
-    { label: "Soporte", value: record.support },
-    { label: "Formato", value: record.format },
-    { label: "Duración", value: record.duration },
-    { label: "Idioma", value: record.language },
+    { label: "Código", value: present(record.code) },
+    { label: "Serie/Subserie", value: present(record.serieSubserie) },
+    { label: "Autor / realizador", value: present(record.creator) },
+    { label: "Tipo de obra", value: present(record.type) },
+    { label: "Año", value: present(record.year) },
+    { label: "Soporte", value: present(record.support) },
+    { label: "Soporte registrado", value: present(record.sourceSupport) },
+    { label: "Formato", value: present(record.format) },
+    { label: "Duración", value: present(record.duration) },
+    { label: "Idioma", value: present(record.language) },
+    { label: "Alcance y contenido", value: present(record.scope) },
+    { label: "Cantidad de archivos", value: present(record.fileQuantity) },
+    { label: "Derechos humanos", value: present(record.humanRights) },
+    { label: "Fecha inicial", value: present(record.startDate) },
+    { label: "Fecha final", value: present(record.endDate) },
+    {
+      label: "Unidad de conservación",
+      value: presentGroup(record.conservationUnit),
+    },
+    {
+      label: "Estado de conservación",
+      value: present(record.conservationStatus),
+    },
+    {
+      label: "Mecanismo de deterioro",
+      value: present(record.deteriorationMechanism),
+    },
+    {
+      label: "Observaciones de conservación",
+      value: present(record.conservationObservations),
+    },
+    { label: "Calidad de sonido", value: present(record.soundQuality) },
+    { label: "Velocidad", value: present(record.speed) },
+    { label: "Calidad de imagen", value: present(record.imageQuality) },
+    {
+      label: "Observaciones técnicas",
+      value: present(record.technicalObservations),
+    },
+    { label: "Tamaño / dimensión", value: present(record.dimensions) },
+    { label: "Notas", value: present(record.notes) },
+    { label: "Responsable", value: present(record.responsible) },
+    { label: "Fecha de descripción", value: present(record.descriptionDate) },
+    { label: "Ubicación", value: presentGroup(record.location) },
   ];
+
+  if (record.durationRaw && record.durationRaw !== record.duration) {
+    rows.push({
+      label: "Duración registrada",
+      value: present(record.durationRaw),
+    });
+  }
+
+  const descriptors = presentList([
+    ...(record.toponyms ?? []),
+    ...(record.thematicDescriptors ?? []),
+    ...(record.chronologicalDescriptors ?? []),
+  ]);
+  if (descriptors !== "—") {
+    rows.push({ label: "Descriptores", value: descriptors });
+  }
+
+  const links = Array.from(
+    new Set([
+      ...(record.links ?? []),
+      ...(record.virtualLink ? [record.virtualLink] : []),
+    ]),
+  );
+  if (links.length > 0) {
+    rows.push({
+      label: "Enlace virtual",
+      value: (
+        <>
+          {links.map((link) => (
+            <a key={link} href={link} target="_blank" rel="noreferrer">
+              {link}
+            </a>
+          ))}
+        </>
+      ),
+    });
+  }
+
+  Object.entries(record.extraFields ?? {}).forEach(([label, value]) => {
+    if (value) {
+      rows.push({ label, value });
+    }
+  });
 
   return (
     <PageSection id="detail" active={active}>

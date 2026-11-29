@@ -48,8 +48,22 @@ export const filterCatalogRecords = (
             record.code,
             record.type,
             record.support,
+            record.serieSubserie,
+            record.scope,
+            record.language,
+            record.humanRights,
+            record.conservationStatus,
+            record.sourceSupport,
+            record.responsible,
+            record.notes,
+            record.virtualLink,
             ...record.topics,
+            ...(record.toponyms ?? []),
+            ...(record.thematicDescriptors ?? []),
+            ...(record.chronologicalDescriptors ?? []),
+            ...(record.links ?? []),
           ]
+            .filter((value): value is string => Boolean(value))
             .join(" ")
             .toLowerCase()
             .includes(normalizedQuery)),

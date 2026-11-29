@@ -64,6 +64,15 @@ describe("catalog dataset", () => {
     expect(record?.topics).toEqual(["Documental"]);
   });
 
+  it("includes inventory fields such as Serie/Subserie and displayed formats", () => {
+    const record = getCatalogRecords().find((item) => item.code === "UM_0001");
+
+    expect(record?.serieSubserie).toBe("TG_0001");
+    expect(record?.format).toBe("3/4");
+    expect(record?.conservationStatus).toBe("Bueno");
+    expect(record?.sourceSupport).toBe("Magnético");
+  });
+
   it("searches and combines filters with the migrated dataset", () => {
     expect(filterCatalogRecords("Trasluz", emptyFilters)[0]?.code).toBe(
       "UMS_0007",

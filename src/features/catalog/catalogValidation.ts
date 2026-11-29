@@ -16,6 +16,45 @@ const requiredStringFields = [
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+const optionalStringFields = [
+  "color",
+  "orderNumber",
+  "serieSubserie",
+  "scope",
+  "fileQuantity",
+  "humanRights",
+  "startDate",
+  "endDate",
+  "durationRaw",
+  "conservationStatus",
+  "deteriorationMechanism",
+  "conservationObservations",
+  "sourceSupport",
+  "soundQuality",
+  "speed",
+  "imageQuality",
+  "technicalObservations",
+  "dimensions",
+  "notes",
+  "responsible",
+  "descriptionDate",
+  "virtualLink",
+] as const;
+
+const optionalStringArrayFields = [
+  "toponyms",
+  "thematicDescriptors",
+  "chronologicalDescriptors",
+  "links",
+] as const;
+
+const optionalObjectFields = [
+  "conservationUnit",
+  "location",
+  "extraFields",
+  "source",
+] as const;
+
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 
@@ -44,9 +83,27 @@ const collectRecordErrors = (value: unknown): string[] => {
     errors.push("topics debe ser un arreglo de cadenas de texto.");
   }
 
-  if (value.color !== undefined && typeof value.color !== "string") {
-    errors.push("color debe ser una cadena de texto cuando está presente.");
-  }
+  optionalStringFields.forEach((field) => {
+    if (value[field] !== undefined && typeof value[field] !== "string") {
+      errors.push(
+        `${field} debe ser una cadena de texto cuando está presente.`,
+      );
+    }
+  });
+
+  optionalStringArrayFields.forEach((field) => {
+    if (value[field] !== undefined && !isStringArray(value[field])) {
+      errors.push(
+        `${field} debe ser un arreglo de cadenas de texto cuando está presente.`,
+      );
+    }
+  });
+
+  optionalObjectFields.forEach((field) => {
+    if (value[field] !== undefined && !isObject(value[field])) {
+      errors.push(`${field} debe ser un objeto cuando está presente.`);
+    }
+  });
 
   return errors;
 };
