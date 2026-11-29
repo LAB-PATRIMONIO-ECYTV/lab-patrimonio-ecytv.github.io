@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import PageSection from "../../shared/ui/PageSection";
 import FilterSidebar from "./FilterSidebar";
 import RecordCard from "./RecordCard";
@@ -13,7 +13,12 @@ type CatalogSectionProps = {
 
 type CatalogLayout = "cards" | "table";
 
-const emptyFilters: CatalogFilters = { support: "", type: "", period: "" };
+const emptyFilters: CatalogFilters = {
+  support: "",
+  type: "",
+  period: "",
+  trabajosGrado: false,
+};
 
 const CatalogSection = ({ active, onOpenDetail }: CatalogSectionProps) => {
   const [query, setQuery] = useState("");
@@ -33,10 +38,13 @@ const CatalogSection = ({ active, onOpenDetail }: CatalogSectionProps) => {
   // On mobile, always show cards. On desktop/tablet, respect the user's choice
   const effectiveLayout = isMobile ? "cards" : layout;
 
-  const filtered = filterCatalogRecords(query, filters);
+  const filtered = useMemo(
+    () => filterCatalogRecords(query, filters),
+    [query, filters],
+  );
 
-  const updateFilter = (key: keyof CatalogFilters, value: string) => {
-    setFilters((current) => ({ ...current, [key]: value }));
+  const updateFilter = (key: keyof CatalogFilters, value: string | boolean) => {
+    setFilters((current) => ({ ...current, [key]: value }) as CatalogFilters);
   };
 
   const clearFilters = () => {

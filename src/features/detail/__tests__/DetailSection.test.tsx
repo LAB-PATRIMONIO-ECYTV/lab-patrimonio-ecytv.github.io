@@ -56,6 +56,27 @@ describe("DetailSection", () => {
     ).toBeInTheDocument();
   });
 
+  it("renders a Trabajo de grado badge for TG_* records", () => {
+    const { rerender } = render(
+      <DetailSection
+        active={true}
+        record={{ ...mockRecord, serieSubserie: "TG_0123" }}
+        onBack={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("Trabajo de grado")).toBeInTheDocument();
+
+    rerender(
+      <DetailSection
+        active={true}
+        record={{ ...mockRecord, serieSubserie: "OTRO_1" }}
+        onBack={() => {}}
+      />,
+    );
+    expect(screen.queryByText("Trabajo de grado")).not.toBeInTheDocument();
+  });
+
   it("calls onBack when clicking the return button", async () => {
     const user = userEvent.setup();
     const handleBack = vi.fn();

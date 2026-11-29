@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- Full audiovisual inventory metadata imported from the source workbook, including `Serie/Subserie`, scope, file counts, descriptors, extreme dates, conservation and technical data, location, notes, and virtual links.
+- "Trabajos de grado" checkbox filter that selects every record whose `Serie/Subserie` starts with `TG_*`.
+- Visual "Trabajo de grado" badge on catalog cards and detail pages, with a compact `TG` chip at the start of the title in table view.
+- `Serie/Subserie` column in the catalog table, placed next to `Código`.
+- Catalog search now covers the imported metadata, including descriptors, conservation notes, responsible party, and links.
+
+### Changed
+
+- Catalog dataset regenerated from all 610 workbook records, preserving Excel-formatted values, normalized durations, and resolved hyperlinks.
+- Detail view now displays the complete imported inventory metadata.
+- Catalog filtering and record cards are memoized to avoid unnecessary re-renders while searching or filtering.
+
+### Fixed
+
+- Flaky `CatalogSection` test timeout under parallel test execution by raising the Vitest timeout and memoizing filtered results.
+
 ## [0.1.0] - 2026-11-23
 
 ### Added

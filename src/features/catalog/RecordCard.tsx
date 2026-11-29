@@ -1,4 +1,6 @@
+import { memo } from "react";
 import type { CatalogRecord } from "../../types/catalog";
+import TrabajoGradoBadge from "../../shared/ui/TrabajoGradoBadge";
 import { visualClasses } from "./catalogOptions";
 
 type RecordCardProps = {
@@ -7,7 +9,7 @@ type RecordCardProps = {
   onOpen: (id: number) => void;
 };
 
-const RecordCard = ({ record, index, onOpen }: RecordCardProps) => {
+const RecordCard = memo(({ record, index, onOpen }: RecordCardProps) => {
   const open = () => onOpen(record.id);
 
   return (
@@ -28,6 +30,7 @@ const RecordCard = ({ record, index, onOpen }: RecordCardProps) => {
         className={`item-visual ${visualClasses[index % visualClasses.length]}`}
       >
         <span className="tag">{record.code}</span>
+        <TrabajoGradoBadge serieSubserie={record.serieSubserie} />
       </div>
       <div className="item-info">
         <div className="meta">
@@ -44,6 +47,6 @@ const RecordCard = ({ record, index, onOpen }: RecordCardProps) => {
       </div>
     </article>
   );
-};
+});
 
 export default RecordCard;

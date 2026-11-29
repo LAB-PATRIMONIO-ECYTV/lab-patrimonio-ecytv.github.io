@@ -37,7 +37,12 @@ describe("catalogService", () => {
   });
 
   describe("filterCatalogRecords", () => {
-    const emptyFilters = { support: "", type: "", period: "" };
+    const emptyFilters = {
+      support: "",
+      type: "",
+      period: "",
+      trabajosGrado: false,
+    };
 
     it("returns all records when query is empty and no filters are applied", () => {
       const results = filterCatalogRecords("", emptyFilters);
@@ -98,8 +103,22 @@ describe("catalogService", () => {
       expect(results.every((r) => r.period === "1990")).toBe(true);
     });
 
+    it("filters records by Trabajos de grado (serieSubserie TG_*)", () => {
+      const results = filterCatalogRecords("", {
+        ...emptyFilters,
+        trabajosGrado: true,
+      });
+      expect(results.length).toBeGreaterThan(0);
+      expect(
+        results.every((r) =>
+          r.serieSubserie?.trim().toUpperCase().startsWith("TG_"),
+        ),
+      ).toBe(true);
+    });
+
     it("combines text search with multiple filters correctly", () => {
       const results = filterCatalogRecords("luz", {
+        ...emptyFilters,
         support: "U-Matic",
         type: "Audiovisual",
         period: "1990",

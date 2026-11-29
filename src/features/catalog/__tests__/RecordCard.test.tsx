@@ -33,6 +33,27 @@ describe("RecordCard", () => {
     expect(screen.getByText("VER FICHA ↗")).toBeInTheDocument();
   });
 
+  it("renders a Trabajo de grado badge for TG_* records", () => {
+    const { rerender } = render(
+      <RecordCard
+        record={{ ...mockRecord, serieSubserie: "TG_0123" }}
+        index={0}
+        onOpen={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("Trabajo de grado")).toBeInTheDocument();
+
+    rerender(
+      <RecordCard
+        record={{ ...mockRecord, serieSubserie: "OTRO_1" }}
+        index={0}
+        onOpen={() => {}}
+      />,
+    );
+    expect(screen.queryByText("Trabajo de grado")).not.toBeInTheDocument();
+  });
+
   it("applies the visual class according to the index", () => {
     const { container, rerender } = render(
       <RecordCard record={mockRecord} index={1} onOpen={() => {}} />,

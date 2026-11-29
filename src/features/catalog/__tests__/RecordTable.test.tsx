@@ -8,6 +8,7 @@ const mockRecords: CatalogRecord[] = [
   {
     id: 1,
     code: "LPAT-0001",
+    serieSubserie: "TG_0001",
     title: "Memorias de una ciudad",
     creator: "María Fernanda Rojas",
     type: "Documental",
@@ -24,6 +25,7 @@ const mockRecords: CatalogRecord[] = [
   {
     id: 2,
     code: "LPAT-0002",
+    serieSubserie: "TG_0002",
     title: "Ejercicios de luz",
     creator: "Colectivo de realización",
     type: "Experimental",
@@ -45,6 +47,9 @@ describe("RecordTable", () => {
 
     expect(
       screen.getByRole("columnheader", { name: "Código" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("columnheader", { name: "Serie/Subserie" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("columnheader", { name: "Título" }),
@@ -73,6 +78,7 @@ describe("RecordTable", () => {
     render(<RecordTable records={mockRecords} onOpen={() => {}} />);
 
     expect(screen.getByText("LPAT-0001")).toBeInTheDocument();
+    expect(screen.getByText("TG_0001")).toBeInTheDocument();
     expect(screen.getByText("Memorias de una ciudad")).toBeInTheDocument();
     expect(screen.getByText("María Fernanda Rojas")).toBeInTheDocument();
     expect(screen.getByText("U-Matic")).toBeInTheDocument();
@@ -81,6 +87,27 @@ describe("RecordTable", () => {
 
     expect(screen.getByText("LPAT-0002")).toBeInTheDocument();
     expect(screen.getByText("Ejercicios de luz")).toBeInTheDocument();
+  });
+
+  it("renders a compact Trabajo de grado badge next to the title", () => {
+    const { rerender } = render(
+      <RecordTable records={mockRecords} onOpen={() => {}} />,
+    );
+
+    const badges = screen.getAllByTitle("Trabajo de grado");
+    expect(badges).toHaveLength(2);
+    badges.forEach((badge) => {
+      expect(badge).toHaveTextContent("TG");
+      expect(badge.closest(".table-title")).toBeInTheDocument();
+    });
+
+    rerender(
+      <RecordTable
+        records={[{ ...mockRecords[0], serieSubserie: "OTRO_1" }]}
+        onOpen={() => {}}
+      />,
+    );
+    expect(screen.queryByTitle("Trabajo de grado")).not.toBeInTheDocument();
   });
 
   it("triggers onOpen when clicking action button", async () => {

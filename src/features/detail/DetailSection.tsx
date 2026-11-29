@@ -1,6 +1,7 @@
 import PageSection from "../../shared/ui/PageSection";
 import DataTable from "../../shared/ui/DataTable";
 import type { DataRow } from "../../shared/ui/DataTable";
+import TrabajoGradoBadge from "../../shared/ui/TrabajoGradoBadge";
 import type { CatalogRecord } from "../../types/catalog";
 
 type DetailSectionProps = {
@@ -10,7 +11,8 @@ type DetailSectionProps = {
 };
 
 const present = (value?: string | number): string => {
-  const text = value === undefined || value === null ? "" : String(value).trim();
+  const text =
+    value === undefined || value === null ? "" : String(value).trim();
   return text || "—";
 };
 
@@ -18,7 +20,9 @@ const presentList = (values?: string[]): string =>
   values?.filter(Boolean).join(", ") || "—";
 
 const presentGroup = (values?: Record<string, string>): string =>
-  Object.values(values ?? {}).filter(Boolean).join(" / ") || "—";
+  Object.values(values ?? {})
+    .filter(Boolean)
+    .join(" / ") || "—";
 
 const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
   const rows: DataRow[] = [
@@ -124,6 +128,7 @@ const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
           <div className="detail-copy">
             <div className="kicker">
               {record.type.toUpperCase()} / {record.support.toUpperCase()}
+              <TrabajoGradoBadge serieSubserie={record.serieSubserie} />
             </div>
             <h1>{record.title}</h1>
             <p className="lead">{record.description}</p>

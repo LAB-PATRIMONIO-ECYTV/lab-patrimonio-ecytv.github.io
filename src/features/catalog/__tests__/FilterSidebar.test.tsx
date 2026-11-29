@@ -9,6 +9,7 @@ describe("FilterSidebar", () => {
     support: "",
     type: "",
     period: "",
+    trabajosGrado: false,
   };
 
   it("renders all filter groups and clear button", () => {
@@ -25,8 +26,30 @@ describe("FilterSidebar", () => {
     expect(screen.getByLabelText("Tipo de obra")).toBeInTheDocument();
     expect(screen.getByLabelText("Periodo")).toBeInTheDocument();
     expect(
+      screen.getByRole("checkbox", { name: "Trabajos de grado" }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByRole("button", { name: "Limpiar filtros" }),
     ).toBeInTheDocument();
+  });
+
+  it("calls onChange when the Trabajos de grado checkbox is toggled", async () => {
+    const user = userEvent.setup();
+    const handleChange = vi.fn();
+
+    render(
+      <FilterSidebar
+        filters={initialFilters}
+        onChange={handleChange}
+        onClear={() => {}}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole("checkbox", { name: "Trabajos de grado" }),
+    );
+
+    expect(handleChange).toHaveBeenCalledWith("trabajosGrado", true);
   });
 
   it("calls onChange when selecting a support option", async () => {
@@ -89,7 +112,12 @@ describe("FilterSidebar", () => {
 
     render(
       <FilterSidebar
-        filters={{ support: "VHS", type: "Documental", period: "1990" }}
+        filters={{
+          support: "VHS",
+          type: "Documental",
+          period: "1990",
+          trabajosGrado: false,
+        }}
         onChange={() => {}}
         onClear={handleClear}
       />,

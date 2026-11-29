@@ -3,7 +3,7 @@ import { periodOptions, supportOptions, typeOptions } from "./catalogOptions";
 
 type FilterSidebarProps = {
   filters: CatalogFilters;
-  onChange: (key: keyof CatalogFilters, value: string) => void;
+  onChange: (key: keyof CatalogFilters, value: string | boolean) => void;
   onClear: () => void;
 };
 
@@ -73,6 +73,14 @@ const FilterSidebar = ({ filters, onChange, onClear }: FilterSidebarProps) => {
         options={periodOptions}
         allLabel="Todos los periodos"
       />
+      <label className="filter-checkbox">
+        <input
+          type="checkbox"
+          checked={filters.trabajosGrado}
+          onChange={(event) => onChange("trabajosGrado", event.target.checked)}
+        />
+        Trabajos de grado
+      </label>
       <button className="clear" onClick={onClear}>
         Limpiar filtros
       </button>

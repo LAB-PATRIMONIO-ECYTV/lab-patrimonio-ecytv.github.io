@@ -44,6 +44,24 @@
   border-color: var(--green);
 }
 
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: -8px 0 25px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
 .clear {
   border: 0;
   background: none;
@@ -161,6 +179,35 @@
 .table-title {
   font: 600 13.5px var(--serif);
   color: var(--ink);
+}
+
+.tg-badge {
+  display: inline-block;
+  margin-left: var(--space-4);
+  padding: 2px 6px;
+  background: #e4e6dd;
+  color: var(--green);
+  font: var(--text-2xs) var(--mono);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.item-visual .tg-badge {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1;
+  margin-left: 0;
+}
+
+.tg-badge--compact {
+  margin: 0 var(--space-3) 0 0;
+  padding: 1px 5px;
+  text-align: center;
+  vertical-align: baseline;
 }
 
 .table-btn {

@@ -73,4 +73,5 @@ export type CatalogFilters = {
   support: string;
   type: string;
   period: string;
+  trabajosGrado: boolean;
 };

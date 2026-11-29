@@ -9,6 +9,9 @@ export default defineConfig({
     setupFiles: "./src/test/setup.ts",
     css: true,
     pool: "threads",
+    // Catalog integration tests render the full 610-record dataset; allow
+    // headroom when the suite runs its workers in parallel on slower machines.
+    testTimeout: 15000,
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],

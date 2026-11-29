@@ -11,7 +11,12 @@ import {
 } from "../catalogService";
 import type { CatalogFilters } from "../../../types/catalog";
 
-const emptyFilters: CatalogFilters = { support: "", type: "", period: "" };
+const emptyFilters: CatalogFilters = {
+  support: "",
+  type: "",
+  period: "",
+  trabajosGrado: false,
+};
 
 describe("catalog dataset", () => {
   it("loads the JSON dataset as an array of records", () => {
@@ -79,6 +84,7 @@ describe("catalog dataset", () => {
     );
     expect(
       filterCatalogRecords("luz", {
+        ...emptyFilters,
         support: "U-Matic",
         type: "Audiovisual",
         period: "1990",

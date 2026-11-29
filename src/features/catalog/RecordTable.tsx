@@ -1,4 +1,5 @@
 import type { CatalogRecord } from "../../types/catalog";
+import TrabajoGradoBadge from "../../shared/ui/TrabajoGradoBadge";
 
 type RecordTableProps = {
   records: CatalogRecord[];
@@ -15,6 +16,7 @@ const RecordTable = ({ records, onOpen }: RecordTableProps) => {
         <thead>
           <tr>
             <th scope="col">Código</th>
+            <th scope="col">Serie/Subserie</th>
             <th scope="col">Título</th>
             <th scope="col">Autor / Realizador</th>
             <th scope="col">Tipo</th>
@@ -30,8 +32,15 @@ const RecordTable = ({ records, onOpen }: RecordTableProps) => {
               <td>
                 <span className="table-code">{record.code}</span>
               </td>
+              <td>{record.serieSubserie || "—"}</td>
               <td>
-                <span className="table-title">{record.title}</span>
+                <span className="table-title">
+                  <TrabajoGradoBadge
+                    serieSubserie={record.serieSubserie}
+                    compact
+                  />
+                  {record.title}
+                </span>
               </td>
               <td>{record.creator}</td>
               <td>{record.type}</td>
