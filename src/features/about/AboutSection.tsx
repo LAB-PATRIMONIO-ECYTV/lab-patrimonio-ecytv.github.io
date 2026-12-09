@@ -1,6 +1,63 @@
 import PageSection from "../../shared/ui/PageSection";
 import type { PageId } from "../../types/navigation";
 import { workLines } from "./workLines";
+import encuentroComunidad from "../../assets/images/encuentro-comunidad.jpeg";
+import coleccionDiscos from "../../assets/images/coleccion-discos-vinilo.jpeg";
+import archivoCajas from "../../assets/images/archivo-cajas-cintas.jpeg";
+import casetesSony from "../../assets/images/casetes-vhs-sony.jpeg";
+import tallerArchivo from "../../assets/images/taller-consulta-archivo.jpeg";
+import coleccionVhs from "../../assets/images/coleccion-cintas-vhs.jpeg";
+import cassetteBeta from "../../assets/images/cassette-beta.jpeg";
+import coleccionDvd from "../../assets/images/coleccion-peliculas-dvd.jpeg";
+import equipoTrabajando from "../../assets/images/equipo-trabajando.jpeg";
+
+const archiveImages = [
+  {
+    src: encuentroComunidad,
+    alt: "Integrantes del laboratorio reunidos frente a una pantalla",
+    caption: "Encuentro del equipo",
+  },
+  {
+    src: equipoTrabajando,
+    alt: "Integrantes del equipo consultando y organizando materiales audiovisuales",
+    caption: "Equipo trabajando con el archivo",
+  },
+  {
+    src: coleccionDiscos,
+    alt: "Discos de vinilo organizados en estanterías",
+    caption: "Colección de discos",
+  },
+  {
+    src: archivoCajas,
+    alt: "Cajas de cintas audiovisuales en el archivo",
+    caption: "Archivo de soportes",
+  },
+  {
+    src: casetesSony,
+    alt: "Casetes VHS Sony conservados en una estantería",
+    caption: "Casetes VHS",
+  },
+  {
+    src: tallerArchivo,
+    alt: "Equipo trabajando y consultando materiales en el laboratorio",
+    caption: "Trabajo en el laboratorio",
+  },
+  {
+    src: coleccionVhs,
+    alt: "Colección de casetes VHS ordenados por formato",
+    caption: "Colección de video",
+  },
+  {
+    src: cassetteBeta,
+    alt: "Casete de video Betamax identificado para el archivo",
+    caption: "Formato Betamax",
+  },
+  {
+    src: coleccionDvd,
+    alt: "Películas en DVD y otros formatos audiovisuales",
+    caption: "Colección audiovisual",
+  },
+];
 
 type AboutSectionProps = {
   active: boolean;
@@ -32,8 +89,10 @@ const AboutSection = ({ active, onNavigate }: AboutSectionProps) => {
           </div>
           <div className="about-frame" aria-hidden="true">
             <div className="about-frame-image">
-              <span className="about-frame-mark">A</span>
-              <span className="about-frame-cross">+</span>
+              <img
+                src={equipoTrabajando}
+                alt="Integrantes del equipo trabajando con materiales audiovisuales"
+              />
             </div>
             <div className="about-sprockets" />
           </div>
@@ -42,7 +101,7 @@ const AboutSection = ({ active, onNavigate }: AboutSectionProps) => {
             <span>IMAGEN / SOPORTE / TIEMPO</span>
           </div>
           <div className="about-plate-note">
-            Memoria en movimiento
+            El equipo en el laboratorio
             <br />
             Colecciones para consultar, cuidar y estudiar
           </div>
@@ -76,6 +135,30 @@ const AboutSection = ({ active, onNavigate }: AboutSectionProps) => {
             pedagógico de estas colecciones y promover su consulta y apropiación
             como fuentes de conocimiento, memoria y creación.
           </p>
+        </div>
+      </section>
+
+      <section className="about-gallery" aria-labelledby="about-gallery-title">
+        <div className="about-gallery-heading">
+          <div>
+            <span className="kicker">Colecciones / equipo / soportes</span>
+            <h2 id="about-gallery-title">El laboratorio en imágenes.</h2>
+          </div>
+          <p>
+            Un recorrido por las personas, los formatos y las colecciones que
+            hacen parte del patrimonio audiovisual.
+          </p>
+        </div>
+        <div className="about-gallery-grid">
+          {archiveImages.map((image, index) => (
+            <figure className="about-gallery-item" key={image.src}>
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              <figcaption>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
