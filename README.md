@@ -6,7 +6,7 @@ presenta la misión del laboratorio y ofrece un catálogo audiovisual de consult
 pública con búsqueda, filtros y fichas descriptivas.
 
 Los registros incluidos son datos de ejemplo con fines ilustrativos. El proyecto
-funciona como una propuesta de interfaz / MVP y no representa todavía un sistema
+funciona como una propuesta de interfaz y no representa todavía un sistema
 de catalogación definitivo.
 
 ## Tecnologías
