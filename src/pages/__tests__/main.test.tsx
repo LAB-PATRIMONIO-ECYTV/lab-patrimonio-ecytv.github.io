@@ -15,7 +15,10 @@ describe("MainPage Integration", () => {
     const homeSection = document.getElementById("home");
     expect(homeSection).toHaveClass("active");
     expect(
-      within(homeSection!).getByRole("heading", { name: "El laboratorio", level: 1 }),
+      within(homeSection!).getByRole("heading", {
+        name: "El laboratorio",
+        level: 1,
+      }),
     ).toBeInTheDocument();
 
     const desktopNav = screen.getByRole("navigation", {

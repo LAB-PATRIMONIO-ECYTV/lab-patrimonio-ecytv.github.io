@@ -25,7 +25,9 @@ describe("HomeSection", () => {
   });
 
   it("uses the home section id so it is the landing page", () => {
-    const { container } = render(<HomeSection active={true} onNavigate={noop} />);
+    const { container } = render(
+      <HomeSection active={true} onNavigate={noop} />,
+    );
 
     expect(container.querySelector("#home")).toBeInTheDocument();
     expect(container.querySelector("#about")).not.toBeInTheDocument();

@@ -3,8 +3,6 @@ export type CatalogFilterOption = {
   label: string;
 };
 
-export const visualClasses = ["", "v2", "v3", "v4", "v5"];
-
 export const supportOptions: string[] = [
   "Filmico",
   "U-Matic",

@@ -101,11 +101,10 @@ const CatalogSection = ({ active, onOpenDetail }: CatalogSectionProps) => {
           {filtered.length ? (
             effectiveLayout === "cards" ? (
               <div className="catalog-grid">
-                {filtered.map((record, index) => (
+                {filtered.map((record) => (
                   <RecordCard
                     key={record.id}
                     record={record}
-                    index={index}
                     onOpen={onOpenDetail}
                   />
                 ))}

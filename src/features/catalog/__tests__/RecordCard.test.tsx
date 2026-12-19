@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
 import RecordCard from "../RecordCard";
+import { getRecordImage } from "../recordImage";
 import type { CatalogRecord } from "../../../types/catalog";
 
 const mockRecord: CatalogRecord = {
@@ -23,7 +24,7 @@ const mockRecord: CatalogRecord = {
 
 describe("RecordCard", () => {
   it("renders card metadata, title, creator, year and duration", () => {
-    render(<RecordCard record={mockRecord} index={0} onOpen={() => {}} />);
+    render(<RecordCard record={mockRecord} onOpen={() => {}} />);
 
     expect(screen.getByText("LPAT-0042")).toBeInTheDocument();
     expect(screen.getByText("Cine y Archivo")).toBeInTheDocument();
@@ -37,7 +38,6 @@ describe("RecordCard", () => {
     const { rerender } = render(
       <RecordCard
         record={{ ...mockRecord, serieSubserie: "TG_0123" }}
-        index={0}
         onOpen={() => {}}
       />,
     );
@@ -47,31 +47,43 @@ describe("RecordCard", () => {
     rerender(
       <RecordCard
         record={{ ...mockRecord, serieSubserie: "OTRO_1" }}
-        index={0}
         onOpen={() => {}}
       />,
     );
     expect(screen.queryByText("Trabajo de grado")).not.toBeInTheDocument();
   });
 
-  it("applies the visual class according to the index", () => {
-    const { container, rerender } = render(
-      <RecordCard record={mockRecord} index={1} onOpen={() => {}} />,
+  it("uses the image that corresponds to the record format", () => {
+    const { rerender } = render(
+      <RecordCard record={mockRecord} onOpen={() => {}} />,
     );
 
-    let visual = container.querySelector(".item-visual");
-    expect(visual).toHaveClass("v2");
+    const vhsImage = getRecordImage(mockRecord);
+    expect(vhsImage.label).toBe("VHS");
+    expect(
+      screen.getByRole("img", {
+        name: `Imagen de referencia: ${vhsImage.label}`,
+      }),
+    ).toHaveAttribute("src", vhsImage.src);
 
-    rerender(<RecordCard record={mockRecord} index={2} onOpen={() => {}} />);
-    visual = container.querySelector(".item-visual");
-    expect(visual).toHaveClass("v3");
+    const dvdRecord = { ...mockRecord, support: "DVD", format: "DVD" };
+    const dvdImage = getRecordImage(dvdRecord);
+    expect(dvdImage.label).toBe("DVD");
+    expect(dvdImage.src).not.toBe(vhsImage.src);
+
+    rerender(<RecordCard record={dvdRecord} onOpen={() => {}} />);
+    expect(
+      screen.getByRole("img", {
+        name: `Imagen de referencia: ${dvdImage.label}`,
+      }),
+    ).toHaveAttribute("src", dvdImage.src);
   });
 
   it("triggers onOpen when clicked", async () => {
     const user = userEvent.setup();
     const handleOpen = vi.fn();
 
-    render(<RecordCard record={mockRecord} index={0} onOpen={handleOpen} />);
+    render(<RecordCard record={mockRecord} onOpen={handleOpen} />);
 
     await user.click(screen.getByRole("button"));
     expect(handleOpen).toHaveBeenCalledTimes(1);
@@ -80,7 +92,7 @@ describe("RecordCard", () => {
 
   it("triggers onOpen on Enter and Space key presses", () => {
     const handleOpen = vi.fn();
-    render(<RecordCard record={mockRecord} index={0} onOpen={handleOpen} />);
+    render(<RecordCard record={mockRecord} onOpen={handleOpen} />);
 
     const card = screen.getByRole("button");
 
@@ -96,7 +108,7 @@ describe("RecordCard", () => {
   });
 
   it("has accessible role and aria-label", () => {
-    render(<RecordCard record={mockRecord} index={0} onOpen={() => {}} />);
+    render(<RecordCard record={mockRecord} onOpen={() => {}} />);
     const card = screen.getByRole("button", {
       name: `Ver ficha de ${mockRecord.title}`,
     });

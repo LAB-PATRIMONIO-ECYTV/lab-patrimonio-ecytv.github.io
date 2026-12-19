@@ -2,6 +2,7 @@ import PageSection from "../../shared/ui/PageSection";
 import DataTable from "../../shared/ui/DataTable";
 import type { DataRow } from "../../shared/ui/DataTable";
 import TrabajoGradoBadge from "../../shared/ui/TrabajoGradoBadge";
+import { getRecordImage } from "../catalog/recordImage";
 import type { CatalogRecord } from "../../types/catalog";
 
 type DetailSectionProps = {
@@ -25,6 +26,7 @@ const presentGroup = (values?: Record<string, string>): string =>
     .join(" / ") || "—";
 
 const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
+  const image = getRecordImage(record);
   const rows: DataRow[] = [
     { label: "Código", value: present(record.code) },
     { label: "Serie/Subserie", value: present(record.serieSubserie) },
@@ -122,6 +124,11 @@ const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
         </button>
         <div className="detail-layout">
           <div className="detail-art">
+            <img
+              className="detail-art-image"
+              src={image.src}
+              alt={`Imagen de referencia: ${image.label}`}
+            />
             <div className="code">LPAT / {record.code}</div>
             <div className="vertical">FONDO AUDIOVISUAL · UNAL</div>
           </div>

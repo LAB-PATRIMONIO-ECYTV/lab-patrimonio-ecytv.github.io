@@ -1,16 +1,16 @@
 import { memo } from "react";
 import type { CatalogRecord } from "../../types/catalog";
 import TrabajoGradoBadge from "../../shared/ui/TrabajoGradoBadge";
-import { visualClasses } from "./catalogOptions";
+import { getRecordImage } from "./recordImage";
 
 type RecordCardProps = {
   record: CatalogRecord;
-  index: number;
   onOpen: (id: number) => void;
 };
 
-const RecordCard = memo(({ record, index, onOpen }: RecordCardProps) => {
+const RecordCard = memo(({ record, onOpen }: RecordCardProps) => {
   const open = () => onOpen(record.id);
+  const image = getRecordImage(record);
 
   return (
     <article
@@ -26,9 +26,12 @@ const RecordCard = memo(({ record, index, onOpen }: RecordCardProps) => {
         }
       }}
     >
-      <div
-        className={`item-visual ${visualClasses[index % visualClasses.length]}`}
-      >
+      <div className="item-visual">
+        <img
+          className="item-visual-image"
+          src={image.src}
+          alt={`Imagen de referencia: ${image.label}`}
+        />
         <span className="tag">{record.code}</span>
         <TrabajoGradoBadge serieSubserie={record.serieSubserie} />
       </div>

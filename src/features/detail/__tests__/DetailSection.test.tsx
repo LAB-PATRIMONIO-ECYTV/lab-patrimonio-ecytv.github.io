@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
 import DetailSection from "../DetailSection";
+import { getRecordImage } from "../../catalog/recordImage";
 import type { CatalogRecord } from "../../../types/catalog";
 
 const mockRecord: CatalogRecord = {
@@ -32,6 +33,13 @@ describe("DetailSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("DOCUMENTAL / U-MATIC")).toBeInTheDocument();
     expect(screen.getByText("LPAT / LPAT-0001")).toBeInTheDocument();
+    const image = getRecordImage(mockRecord);
+    expect(image.label).toBe("U-Matic");
+    expect(
+      screen.getByRole("img", {
+        name: `Imagen de referencia: ${image.label}`,
+      }),
+    ).toHaveAttribute("src", image.src);
     expect(
       screen.getByText("Registro documental sobre transformaciones urbanas."),
     ).toBeInTheDocument();
