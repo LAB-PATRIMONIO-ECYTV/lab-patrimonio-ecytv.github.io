@@ -16,6 +16,7 @@ type CatalogLayout = "cards" | "table";
 const emptyFilters: CatalogFilters = {
   support: "",
   type: "",
+  genre: "",
   period: "",
   trabajosGrado: false,
 };

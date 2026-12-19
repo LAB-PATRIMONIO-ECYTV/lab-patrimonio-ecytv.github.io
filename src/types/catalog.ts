@@ -71,7 +71,10 @@ export type CatalogRecord = {
 
 export type CatalogFilters = {
   support: string;
+  /** Tipo de documento (campo `type` del inventario). */
   type: string;
+  /** Temática/tipo de obra derivada de `topics`. */
+  genre: string;
   period: string;
   trabajosGrado: boolean;
 };

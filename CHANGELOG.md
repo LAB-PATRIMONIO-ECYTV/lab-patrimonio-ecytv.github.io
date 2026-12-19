@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+### Added
+
+- Genre filtering for Ficción, Documental, Serie web, Experimental, and Otro. Genres are inferred from each record's topics, scope, and description, and a record can match multiple genres.
+- Document type filter options limited to Audiovisual, Escrito, Memorias, Ensayo, and Documento.
+- Archive photographs and an expanded presentation of the audiovisual archive in the About section.
+- Format specific images for catalog cards and record detail pages.
+
+### Changed
+
+- Catalog inventory expanded from 610 to 638 records with the available collection metadata.
+- Catalog filters and detail labels now distinguish document type from genre.
+- Ministry logo URL construction now handles a base path with a trailing slash.
+- Projects section enabled, with the "Redescubrir la memoria" project content shared between the home page and project pages.
+- Vite base path configured for deployment under a repository path; project description and feature flag configuration updated.
+
+### Tests
+
+- Added coverage for genre inference and filtering, available document and genre options, and the project logo URL.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

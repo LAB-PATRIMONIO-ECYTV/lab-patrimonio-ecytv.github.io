@@ -8,6 +8,7 @@ describe("FilterSidebar", () => {
   const initialFilters: CatalogFilters = {
     support: "",
     type: "",
+    genre: "",
     period: "",
     trabajosGrado: false,
   };
@@ -23,6 +24,7 @@ describe("FilterSidebar", () => {
 
     expect(screen.getByText("Refinar búsqueda")).toBeInTheDocument();
     expect(screen.getByLabelText("Soporte")).toBeInTheDocument();
+    expect(screen.getByLabelText("Tipo de documento")).toBeInTheDocument();
     expect(screen.getByLabelText("Tipo de obra")).toBeInTheDocument();
     expect(screen.getByLabelText("Periodo")).toBeInTheDocument();
     expect(
@@ -70,7 +72,7 @@ describe("FilterSidebar", () => {
     expect(handleChange).toHaveBeenCalledWith("support", "VHS");
   });
 
-  it("calls onChange when selecting a type option", async () => {
+  it("calls onChange when selecting a document type option", async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
@@ -82,10 +84,76 @@ describe("FilterSidebar", () => {
       />,
     );
 
-    const typeSelect = screen.getByLabelText("Tipo de obra");
-    await user.selectOptions(typeSelect, "Experimental");
+    const documentSelect = screen.getByLabelText("Tipo de documento");
+    await user.selectOptions(documentSelect, "Audiovisual");
 
-    expect(handleChange).toHaveBeenCalledWith("type", "Experimental");
+    expect(handleChange).toHaveBeenCalledWith("type", "Audiovisual");
+  });
+
+  it("calls onChange when selecting a genre option", async () => {
+    const user = userEvent.setup();
+    const handleChange = vi.fn();
+
+    render(
+      <FilterSidebar
+        filters={initialFilters}
+        onChange={handleChange}
+        onClear={() => {}}
+      />,
+    );
+
+    const genreSelect = screen.getByLabelText("Tipo de obra");
+    await user.selectOptions(genreSelect, "Experimental");
+
+    expect(handleChange).toHaveBeenCalledWith("genre", "Experimental");
+  });
+
+  it("offers only the expected genre options", () => {
+    render(
+      <FilterSidebar
+        filters={initialFilters}
+        onChange={() => {}}
+        onClear={() => {}}
+      />,
+    );
+
+    const genreSelect = screen.getByLabelText(
+      "Tipo de obra",
+    ) as HTMLSelectElement;
+    expect(
+      Array.from(genreSelect.options).map((option) => option.value),
+    ).toEqual([
+      "",
+      "Ficción",
+      "Documental",
+      "Serie web",
+      "Experimental",
+      "Otro",
+    ]);
+  });
+
+  it("offers only document types with results", () => {
+    render(
+      <FilterSidebar
+        filters={initialFilters}
+        onChange={() => {}}
+        onClear={() => {}}
+      />,
+    );
+
+    const documentSelect = screen.getByLabelText(
+      "Tipo de documento",
+    ) as HTMLSelectElement;
+    expect(
+      Array.from(documentSelect.options).map((option) => option.value),
+    ).toEqual([
+      "",
+      "Audiovisual",
+      "Escrito",
+      "Memorias",
+      "Ensayo",
+      "Documento",
+    ]);
   });
 
   it("calls onChange when selecting a period option", async () => {
@@ -114,7 +182,8 @@ describe("FilterSidebar", () => {
       <FilterSidebar
         filters={{
           support: "VHS",
-          type: "Documental",
+          type: "Audiovisual",
+          genre: "Documental",
           period: "1990",
           trabajosGrado: false,
         }}

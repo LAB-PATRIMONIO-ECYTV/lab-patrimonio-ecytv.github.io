@@ -3,6 +3,7 @@ import {
   getCatalogRecords,
   getCatalogRecordById,
   filterCatalogRecords,
+  getRecordGenres,
 } from "../catalogService";
 
 const catalogRecords = getCatalogRecords();
@@ -40,6 +41,7 @@ describe("catalogService", () => {
     const emptyFilters = {
       support: "",
       type: "",
+      genre: "",
       period: "",
       trabajosGrado: false,
     };
@@ -92,6 +94,59 @@ describe("catalogService", () => {
       });
       expect(results.length).toBeGreaterThan(0);
       expect(results.every((r) => r.type === "Audiovisual")).toBe(true);
+    });
+
+    it("filters records by genre filter", () => {
+      const results = filterCatalogRecords("", {
+        ...emptyFilters,
+        genre: "Documental",
+      });
+      expect(results.length).toBeGreaterThan(0);
+      expect(
+        results.every((r) => getRecordGenres(r).includes("Documental")),
+      ).toBe(true);
+    });
+
+    it("groups records without a recognized theme as Otro", () => {
+      const results = filterCatalogRecords("", {
+        ...emptyFilters,
+        genre: "Otro",
+      });
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.every((r) => getRecordGenres(r).includes("Otro"))).toBe(
+        true,
+      );
+    });
+
+    it("assigns multiple genres to records with several themes", () => {
+      const record = catalogRecords.find(
+        (r) =>
+          (r.topics ?? []).some((topic) => /documental/i.test(topic)) &&
+          (r.topics ?? []).some((topic) => /experimental/i.test(topic)),
+      );
+      expect(record).toBeDefined();
+      expect(getRecordGenres(record!)).toEqual(
+        expect.arrayContaining(["Documental", "Experimental"]),
+      );
+    });
+
+    it("infers a genre from the synopsis when topics do not name one", () => {
+      const record = catalogRecords.find(
+        (r) =>
+          (r.topics ?? []).length > 0 &&
+          !getRecordGenres(r).includes("Otro") &&
+          /documental/i.test(r.scope ?? ""),
+      );
+      expect(record).toBeDefined();
+      expect(getRecordGenres(record!)).toContain("Documental");
+      expect(getRecordGenres(record!)).not.toContain("Otro");
+
+      const scopeOnly = {
+        ...record!,
+        topics: ["Desaparición forzada"],
+        description: "",
+      };
+      expect(getRecordGenres(scopeOnly)).toEqual(["Documental"]);
     });
 
     it("filters records by period filter", () => {

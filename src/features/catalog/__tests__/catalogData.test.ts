@@ -14,6 +14,7 @@ import type { CatalogFilters } from "../../../types/catalog";
 const emptyFilters: CatalogFilters = {
   support: "",
   type: "",
+  genre: "",
   period: "",
   trabajosGrado: false,
 };

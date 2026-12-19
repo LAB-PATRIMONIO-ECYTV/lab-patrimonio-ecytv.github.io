@@ -5,6 +5,8 @@ de Cine y Televisión de la Universidad Nacional de Colombia. La aplicación
 presenta la misión del laboratorio y ofrece un catálogo audiovisual de consulta
 pública con búsqueda, filtros y fichas descriptivas.
 
+Versión actual: **0.3.0**.
+
 Los registros incluidos son datos de ejemplo con fines ilustrativos. El proyecto
 funciona como una propuesta de interfaz y no representa todavía un sistema
 de catalogación definitivo.
@@ -94,7 +96,7 @@ src/
 │   │   ├── data/
 │   │   │   └── records.json            # Dataset estático del catálogo
 │   │   ├── CatalogSection.tsx          # Búsqueda, filtros y vista del catálogo
-│   │   ├── FilterSidebar.tsx           # Filtros por soporte, tipo y periodo
+│   │   ├── FilterSidebar.tsx           # Filtros por soporte, documento, temática y periodo
 │   │   ├── RecordCard.tsx              # Tarjeta de un registro del catálogo
 │   │   ├── RecordTable.tsx             # Vista tabular de registros del catálogo
 │   │   ├── catalogOptions.ts           # Opciones de filtro y variantes visuales
@@ -169,7 +171,7 @@ conserva los campos que usa la ficha pública:
 | `code`        | `string`   | Sí          | Código o signatura del material.                 |
 | `title`       | `string`   | Sí          | Título del registro.                             |
 | `creator`     | `string`   | Sí          | Autor, realizador o entidad responsable.         |
-| `type`        | `string`   | Sí          | Tipo de obra o documento.                        |
+| `type`        | `string`   | Sí          | Tipo de documento registrado en el inventario.   |
 | `support`     | `string`   | Sí          | Soporte físico o digital.                        |
 | `year`        | `number`   | Sí          | Año del material; puede ser `0` si no se conoce. |
 | `period`      | `string`   | Sí          | Década usada por el filtro de periodo.           |
@@ -177,7 +179,7 @@ conserva los campos que usa la ficha pública:
 | `language`    | `string`   | Sí          | Idioma o indicación de ausencia de diálogo.      |
 | `format`      | `string`   | Sí          | Formato técnico del material.                    |
 | `description` | `string`   | Sí          | Descripción archivística o descriptiva.          |
-| `topics`      | `string[]` | Sí          | Temas asociados usados por la búsqueda.          |
+| `topics`      | `string[]` | Sí          | Temas asociados usados por búsqueda y clasificación temática. |
 | `color`       | `string`   | No          | Indicación de color del material.                |
 
 Los valores pueden ser cadenas vacías o `0` cuando el material no tiene el dato,
@@ -226,12 +228,17 @@ filterCatalogRecords(query: string, filters: CatalogFilters): CatalogRecord[]
 - `getCatalogRecords()` devuelve todos los registros validados.
 - `getCatalogRecordById(id)` busca un registro por su identificador.
 - `filterCatalogRecords(query, filters)` aplica la búsqueda de texto y los
-  filtros por soporte, tipo de obra y periodo.
+  filtros por soporte, tipo de documento, temática, periodo y trabajos de grado.
+- `getRecordGenres(record)` infiere las temáticas Ficción, Documental, Serie web
+  y Experimental a partir de los temas, el alcance y la descripción del registro;
+  asigna `Otro` cuando no encuentra una temática reconocida. Un registro puede
+  pertenecer a varias temáticas.
 
 La búsqueda, los filtros combinados y la consulta por identificador se
-implementan en `catalogService.ts`. Las opciones de los filtros y las variantes
-visuales de las tarjetas se mantienen en `catalogOptions.ts`, porque son
-configuración de presentación y no forman parte del dataset archivístico.
+implementan en `catalogService.ts`. Las opciones de soporte, tipo de documento,
+temática y periodo, junto con las variantes visuales de las tarjetas, se mantienen
+en `catalogOptions.ts`, porque son configuración de presentación y no forman
+parte del dataset archivístico.
 
 `CatalogSection` usa `filterCatalogRecords` para construir la grilla, mientras
 que `MainPage` usa `getCatalogRecordById` y `getCatalogRecords` para resolver la
@@ -252,7 +259,7 @@ componentes ni la interfaz de acceso.
   "code": "LPAT-0007",
   "title": "Título del nuevo registro",
   "creator": "Nombre del autor o realizador",
-  "type": "Documental",
+  "type": "Audiovisual",
   "support": "VHS",
   "year": 2001,
   "period": "2000",
@@ -265,9 +272,11 @@ componentes ni la interfaz de acceso.
 }
 ```
 
-3. Si el registro usa un soporte, tipo o periodo que aún no aparece en los
-   filtros, agrega la opción correspondiente en `supportOptions`, `typeOptions`
-   o `periodOptions` de `src/features/catalog/catalogOptions.ts`.
+3. Si el registro usa un soporte, tipo de documento o periodo que aún no aparece
+   en los filtros, agrega la opción correspondiente en `supportOptions`,
+   `documentTypeOptions` o `periodOptions` de
+   `src/features/catalog/catalogOptions.ts`. Las temáticas se infieren a partir
+   del contenido descriptivo y no se configuran por registro en esa lista.
 
 No se requieren cambios adicionales: el servicio y los componentes toman el
 nuevo registro automáticamente después de validarlo.

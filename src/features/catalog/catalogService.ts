@@ -29,6 +29,33 @@ export const getCatalogRecordById = (
   id: number | null,
 ): CatalogRecord | undefined => localCatalogDataSource.getById(id);
 
+const genrePatterns: ReadonlyArray<{ value: string; pattern: RegExp }> = [
+  { value: "Ficción", pattern: /ficcion/ },
+  { value: "Documental", pattern: /documental/ },
+  { value: "Serie web", pattern: /serie ?web/ },
+  { value: "Experimental", pattern: /experimental/ },
+];
+
+const normalizeText = (value: string): string =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+export const getRecordGenres = (record: CatalogRecord): string[] => {
+  const text = normalizeText(
+    [
+      ...(record.topics ?? []),
+      record.scope ?? "",
+      record.description ?? "",
+    ].join(" "),
+  );
+  const matches = genrePatterns
+    .filter(({ pattern }) => pattern.test(text))
+    .map(({ value }) => value);
+  return matches.length > 0 ? matches : ["Otro"];
+};
+
 export const filterCatalogRecords = (
   query: string,
   filters: CatalogFilters,
@@ -39,6 +66,7 @@ export const filterCatalogRecords = (
     (record) =>
       (!filters.support || record.support === filters.support) &&
       (!filters.type || record.type === filters.type) &&
+      (!filters.genre || getRecordGenres(record).includes(filters.genre)) &&
       (!filters.period || record.period === filters.period) &&
       (!filters.trabajosGrado || isTrabajoGrado(record.serieSubserie)) &&
       (!normalizedQuery ||

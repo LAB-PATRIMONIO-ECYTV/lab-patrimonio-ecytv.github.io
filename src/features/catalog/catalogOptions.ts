@@ -14,19 +14,20 @@ export const supportOptions: string[] = [
   "Digital",
 ];
 
-export const typeOptions: string[] = [
+export const documentTypeOptions: string[] = [
   "Audiovisual",
-  "Texto",
-  "Carpeta de producción",
-  "Documento/Audiovisual",
-  "Documento-Carpeta TG",
+  "Escrito",
+  "Memorias",
+  "Ensayo",
   "Documento",
-  "Carpetas (Texto y Audiovisual)",
-  "Documental",
-  "Ficción",
-  "Registro",
-  "Experimental",
-  "Animación",
+];
+
+export const genreOptions: CatalogFilterOption[] = [
+  { value: "Ficción", label: "Ficción" },
+  { value: "Documental", label: "Documental" },
+  { value: "Serie web", label: "Serie web" },
+  { value: "Experimental", label: "Experimental" },
+  { value: "Otro", label: "Otro" },
 ];
 
 export const periodOptions: CatalogFilterOption[] = [

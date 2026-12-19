@@ -31,7 +31,7 @@ const DetailSection = ({ active, record, onBack }: DetailSectionProps) => {
     { label: "Código", value: present(record.code) },
     { label: "Serie/Subserie", value: present(record.serieSubserie) },
     { label: "Autor / realizador", value: present(record.creator) },
-    { label: "Tipo de obra", value: present(record.type) },
+    { label: "Tipo de documento", value: present(record.type) },
     { label: "Año", value: present(record.year) },
     { label: "Soporte", value: present(record.support) },
     { label: "Soporte registrado", value: present(record.sourceSupport) },

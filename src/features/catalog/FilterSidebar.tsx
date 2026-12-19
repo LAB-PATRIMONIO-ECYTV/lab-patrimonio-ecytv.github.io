@@ -1,5 +1,10 @@
 import type { CatalogFilters } from "../../types/catalog";
-import { periodOptions, supportOptions, typeOptions } from "./catalogOptions";
+import {
+  documentTypeOptions,
+  genreOptions,
+  periodOptions,
+  supportOptions,
+} from "./catalogOptions";
 
 type FilterSidebarProps = {
   filters: CatalogFilters;
@@ -55,15 +60,23 @@ const FilterSidebar = ({ filters, onChange, onClear }: FilterSidebarProps) => {
         allLabel="Todos los soportes"
       />
       <FilterGroup
-        id="typeFilter"
-        label="Tipo de obra"
+        id="documentTypeFilter"
+        label="Tipo de documento"
         value={filters.type}
         onChange={(value) => onChange("type", value)}
-        options={typeOptions.map((option) => ({
+        options={documentTypeOptions.map((option) => ({
           value: option,
           label: option,
         }))}
-        allLabel="Todos los tipos"
+        allLabel="Todos los documentos"
+      />
+      <FilterGroup
+        id="genreFilter"
+        label="Tipo de obra"
+        value={filters.genre}
+        onChange={(value) => onChange("genre", value)}
+        options={genreOptions}
+        allLabel="Todas las temáticas"
       />
       <FilterGroup
         id="periodFilter"

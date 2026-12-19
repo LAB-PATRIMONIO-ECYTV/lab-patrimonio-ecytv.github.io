@@ -56,7 +56,7 @@ describe("ProjectDetailSection", () => {
       screen.getByAltText(
         "Ministerio de las Culturas, las Artes y los Saberes",
       ),
-    ).toBeInTheDocument();
+    ).toHaveAttribute("src", "/logo_mincultura_blanco.png");
   });
 
   it("returns to the projects listing when the back action is used", async () => {
