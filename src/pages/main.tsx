@@ -3,7 +3,6 @@ import MainLayout from "../shared/layout/MainLayout";
 import HomeSection from "../features/home/HomeSection";
 import CatalogSection from "../features/catalog/CatalogSection";
 import DetailSection from "../features/detail/DetailSection";
-import AboutSection from "../features/about/AboutSection";
 import ProjectsSection from "../features/projects/ProjectsSection";
 import ProjectDetailSection from "../features/projects/ProjectDetailSection";
 import {
@@ -11,7 +10,6 @@ import {
   getCatalogRecords,
 } from "../features/catalog/catalogService";
 import { getProjectBySlug } from "../features/projects/projectService";
-import { isProjectsEnabled } from "../config/features";
 import type { PageId } from "../types/navigation";
 
 type AppState = {
@@ -55,31 +53,27 @@ const pageMetadata = {
     description:
       "Proyectos del Laboratorio de Patrimonio Audiovisual y Tecnológico de la Universidad Nacional de Colombia.",
   },
-  about: {
-    title: "Acerca del Laboratorio | Patrimonio Audiovisual y Tecnológico UNAL",
-    description:
-      "Conoce las líneas de trabajo del Laboratorio de Patrimonio Audiovisual y Tecnológico de la Facultad de Artes de la Universidad Nacional de Colombia.",
-  },
 } satisfies Record<PageId, { title: string; description: string }>;
 
-const isProjectPage = (page: PageId) =>
-  page === "projects" || page === "project";
+const validPages: ReadonlySet<PageId> = new Set([
+  "home",
+  "catalog",
+  "detail",
+  "projects",
+  "project",
+]);
 
 const sanitizeState = (state: AppState | null): AppState => {
-  if (!state) return initialState;
-  if (!isProjectsEnabled() && isProjectPage(state.page)) return initialState;
+  if (!state || !validPages.has(state.page)) return initialState;
   return state;
 };
 
 const MainPage = () => {
   const [appState, setAppState] = useState<AppState>(initialState);
   const { page, selectedId, projectSlug } = appState;
-  const projectsEnabled = isProjectsEnabled();
 
   const selected = getCatalogRecordById(selectedId) ?? getCatalogRecords()[0];
-  const selectedProject = projectsEnabled
-    ? getProjectBySlug(projectSlug)
-    : undefined;
+  const selectedProject = getProjectBySlug(projectSlug);
 
   useEffect(() => {
     const projectTitle = selectedProject
@@ -118,7 +112,6 @@ const MainPage = () => {
   };
 
   const showPage = (id: PageId) => {
-    if (!projectsEnabled && isProjectPage(id)) return;
     commit({ ...appState, page: id });
   };
 
@@ -127,7 +120,6 @@ const MainPage = () => {
   };
 
   const openProject = (slug: string) => {
-    if (!projectsEnabled) return;
     commit({ ...appState, page: "project", projectSlug: slug });
   };
 
@@ -140,20 +132,15 @@ const MainPage = () => {
         record={selected}
         onBack={() => showPage("catalog")}
       />
-      {projectsEnabled && (
-        <>
-          <ProjectsSection
-            active={page === "projects"}
-            onOpenProject={openProject}
-          />
-          <ProjectDetailSection
-            active={page === "project"}
-            project={selectedProject}
-            onBack={() => showPage("projects")}
-          />
-        </>
-      )}
-      <AboutSection active={page === "about"} onNavigate={showPage} />
+      <ProjectsSection
+        active={page === "projects"}
+        onOpenProject={openProject}
+      />
+      <ProjectDetailSection
+        active={page === "project"}
+        project={selectedProject}
+        onBack={() => showPage("projects")}
+      />
     </MainLayout>
   );
 };

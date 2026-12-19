@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { isProjectsEnabled } from "../../config/features";
 import type { PageId } from "../../types/navigation";
 
 type HeaderProps = {
@@ -16,20 +15,14 @@ const NAV_ITEMS: ReadonlyArray<{ id: PageId; label: string }> = [
   { id: "home", label: "Inicio" },
   { id: "catalog", label: "Catálogo" },
   { id: "projects", label: "Proyectos" },
-  { id: "about", label: "El laboratorio" },
 ];
 
 const isNavItemActive = (id: PageId, page: PageId) =>
   id === page || (id === "projects" && page === "project");
 
-const getNavItems = () =>
-  isProjectsEnabled()
-    ? NAV_ITEMS
-    : NAV_ITEMS.filter(({ id }) => id !== "projects");
-
 const NavigationMenu = ({ page, onNavigate }: NavigationMenuProps) => (
   <>
-    {getNavItems().map(({ id, label }) => {
+    {NAV_ITEMS.map(({ id, label }) => {
       const active = isNavItemActive(id, page);
       return (
         <button

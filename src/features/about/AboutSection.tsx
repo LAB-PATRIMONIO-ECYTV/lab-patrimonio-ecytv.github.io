@@ -62,11 +62,16 @@ const archiveImages = [
 type AboutSectionProps = {
   active: boolean;
   onNavigate?: (id: PageId) => void;
+  id?: PageId;
 };
 
-const AboutSection = ({ active, onNavigate }: AboutSectionProps) => {
+const AboutSection = ({
+  active,
+  onNavigate,
+  id = "home",
+}: AboutSectionProps) => {
   return (
-    <PageSection id="about" active={active}>
+    <PageSection id={id} active={active}>
       <div className="about-hero">
         <div className="about-hero-copy">
           <p className="about-index">Archivo / investigación / memoria</p>
